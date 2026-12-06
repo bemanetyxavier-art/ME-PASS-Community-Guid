@@ -44,7 +44,38 @@
     </style>
 </head>
 <body>
+<nav class="main-nav">
+  <a href="#accueil">Accueil</a>
+  <a href="#guide">Guide ME PASS</a>
+  <a href="#securite">Sécurité</a>
+  <a href="#faq">FAQ</a>
+  <a href="#contact">Contact</a>
+</nav>
 
+<style>
+.main-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  padding: 15px;
+  background: #ffffff;
+  border-bottom: 2px solid #16834a;
+}
+
+.main-nav a {
+  color: #16834a;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 10px 15px;
+  border-radius: 8px;
+}
+
+.main-nav a:hover {
+  background: #16834a;
+  color: white;
+}
+</style>
 <header>
     <h1>ME PASS</h1>
     <p>Guide de la communauté</p>
