@@ -165,33 +165,125 @@
         <p><strong>ME PASS – Guide communautaire BFX</strong></p>
         <small>Guide indépendant, non officiel.</small>
     </section>
+
 <section id="quiz">
-    <h2>Mini-test : êtes-vous prêt à protéger votre compte ME PASS ?</h2>
-    <p>Testez vos connaissances en matière de sécurité numérique.</p>
+    <h2>Évaluez vos connaissances en sécurité numérique</h2>
+    <p>Répondez aux 5 questions et découvrez votre score !</p>
 
-    <div id="question">
-        <h3>1. Peut-on partager son mot de passe avec une personne qui propose de vous aider ?</h3>
-
-        <button onclick="verifier(false)">Oui, sans problème</button>
-        <button onclick="verifier(true)">Non, jamais</button>
+    <div id="quiz-container">
+        <h3 id="question">Question 1</h3>
+        <div id="reponses"></div>
+        <p id="progression">Question 1 sur 5</p>
     </div>
 
-    <p id="resultat"></p>
+    <div id="resultat-quiz" style="display:none;">
+        <h3>Votre résultat</h3>
+        <p id="score-final"></p>
+        <p id="conseil-final"></p>
+        <button onclick="recommencerQuiz()">Recommencer le quiz</button>
+    </div>
 </section>
 
 <script>
-function verifier(reponse) {
-    const resultat = document.getElementById("resultat");
-
-    if (reponse === true) {
-        resultat.innerHTML = "Bonne réponse ! Ne partagez jamais votre mot de passe.";
-        resultat.style.color = "green";
-    } else {
-        resultat.innerHTML = "Attention ! Ne partagez jamais votre mot de passe.";
-        resultat.style.color = "red";
+const questionsQuiz = [
+    {
+        question: "Peut-on partager son mot de passe ?",
+        reponses: ["Oui, avec tout le monde", "Non, jamais"],
+        correcte: 1
+    },
+    {
+        question: "Que faire si quelqu'un demande votre code de vérification ?",
+        reponses: ["Le lui donner", "Ne jamais le partager"],
+        correcte: 1
+    },
+    {
+        question: "Comment reconnaître un lien suspect ?",
+        reponses: ["Vérifier sa source avant de cliquer", "Cliquer immédiatement"],
+        correcte: 0
+    },
+    {
+        question: "Que faire face à une promesse de gains garantis contre un paiement ?",
+        reponses: ["Payer rapidement", "Rester prudent et vérifier"],
+        correcte: 1
+    },
+    {
+        question: "Où chercher une information fiable sur ME PASS ?",
+        reponses: ["Sur des messages anonymes", "Sur les ressources officielles"],
+        correcte: 1
     }
+];
+
+let questionActuelle = 0;
+let scoreQuiz = 0;
+
+function afficherQuestion() {
+    const q = questionsQuiz[questionActuelle];
+
+    document.getElementById("question").textContent = q.question;
+    document.getElementById("progression").textContent =
+        "Question " + (questionActuelle + 1) + " sur 5";
+
+    const zone = document.getElementById("reponses");
+    zone.innerHTML = "";
+
+    q.reponses.forEach(function(reponse, index) {
+        const bouton = document.createElement("button");
+        bouton.textContent = reponse;
+        bouton.style.margin = "8px";
+        bouton.style.padding = "12px";
+        bouton.style.cursor = "pointer";
+
+        bouton.onclick = function() {
+            if (index === q.correcte) {
+                scoreQuiz++;
+            }
+
+            questionActuelle++;
+
+            if (questionActuelle < questionsQuiz.length) {
+                afficherQuestion();
+            } else {
+                afficherResultat();
+            }
+        };
+
+        zone.appendChild(bouton);
+    });
 }
+
+function afficherResultat() {
+    document.getElementById("quiz-container").style.display = "none";
+    document.getElementById("resultat-quiz").style.display = "block";
+
+    document.getElementById("score-final").textContent =
+        "Votre score : " + scoreQuiz + " / 5";
+
+    let conseil = "";
+
+    if (scoreQuiz === 5) {
+        conseil = "Excellent ! Vous maîtrisez les bases de la sécurité numérique.";
+    } else if (scoreQuiz >= 3) {
+        conseil = "Bon travail ! Continuez à renforcer vos bonnes pratiques.";
+    } else {
+        conseil = "Continuez à apprendre : protégez vos mots de passe et vérifiez les informations.";
+    }
+
+    document.getElementById("conseil-final").textContent = conseil;
+}
+
+function recommencerQuiz() {
+    questionActuelle = 0;
+    scoreQuiz = 0;
+
+    document.getElementById("resultat-quiz").style.display = "none";
+    document.getElementById("quiz-container").style.display = "block";
+
+    afficherQuestion();
+}
+
+afficherQuestion();
 </script>
+
 <section id="faq">
     <h2>5. Questions fréquentes (FAQ)</h2>
 
