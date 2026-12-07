@@ -165,7 +165,33 @@
         <p><strong>ME PASS – Guide communautaire BFX</strong></p>
         <small>Guide indépendant, non officiel.</small>
     </section>
+<section id="quiz">
+    <h2>Mini-test : êtes-vous prêt à protéger votre compte ME PASS ?</h2>
+    <p>Testez vos connaissances en matière de sécurité numérique.</p>
 
+    <div id="question">
+        <h3>1. Peut-on partager son mot de passe avec une personne qui propose de vous aider ?</h3>
+
+        <button onclick="verifier(false)">Oui, sans problème</button>
+        <button onclick="verifier(true)">Non, jamais</button>
+    </div>
+
+    <p id="resultat"></p>
+</section>
+
+<script>
+function verifier(reponse) {
+    const resultat = document.getElementById("resultat");
+
+    if (reponse === true) {
+        resultat.innerHTML = "Bonne réponse ! Ne partagez jamais votre mot de passe.";
+        resultat.style.color = "green";
+    } else {
+        resultat.innerHTML = "Attention ! Ne partagez jamais votre mot de passe.";
+        resultat.style.color = "red";
+    }
+}
+</script>
 <section id="faq">
     <h2>5. Questions fréquentes (FAQ)</h2>
 
