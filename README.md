@@ -102,6 +102,32 @@ It is not an official Meta Earth or ME PASS service and is not affiliated with o
 
 For account-related matters, users should consult official Meta Earth resources.
 
+## 12. ME Network Testnet Connectivity Test
+
+The BFX team has developed a dedicated web page to test connectivity with the ME Network Testnet.
+
+### Test Results
+
+The connection test successfully retrieved node information from the ME Network REST API.
+
+- **Connection status:** Successful
+- **Network ID:** `mechain_400-1`
+- **Node version:** `0.37.5`
+- **API endpoint:** `https://beta-hub-1317.explorer-testnet.me/cosmos/base/tendermint/v1beta1/node_info`
+
+### How to Verify
+
+1. Open the BFX ME Network Test page:
+   https://bemanetyxavier-art.github.io/ME-PASS-Community-Guid/network-test.html
+2. Click the "Test Network Connection" button.
+3. Check the returned network ID and node version.
+
+### Current Technical Scope
+
+This implementation demonstrates successful read-only communication with the ME Network Testnet REST API.
+
+It does not yet perform an on-chain transaction or smart contract interaction. Further integration is part of the project's development roadmap.
+
 ## Team
 
 **Team Name:** BFX
