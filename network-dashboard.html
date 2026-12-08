@@ -1,0 +1,200 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BFX - ME Network Dashboard</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    background: #f1f6f3;
+    color: #18352a;
+}
+
+header {
+    background: #087d52;
+    color: white;
+    padding: 25px 18px;
+    border-radius: 14px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0 0 8px;
+}
+
+main {
+    max-width: 750px;
+    margin: 22px auto;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    margin-bottom: 16px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+}
+
+.status {
+    font-weight: bold;
+    color: #b36b00;
+}
+
+button {
+    background: #087d52;
+    color: white;
+    border: none;
+    padding: 13px 18px;
+    border-radius: 8px;
+    font-weight: bold;
+    width: 100%;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: 0.6;
+}
+
+.info {
+    margin: 12px 0;
+    overflow-wrap: anywhere;
+}
+
+.value {
+    font-weight: bold;
+    color: #087d52;
+}
+
+footer {
+    text-align: center;
+    color: #66756d;
+    font-size: 13px;
+    padding: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>BFX Network Dashboard</h1>
+    <p>ME PASS - Community Network Monitor</p>
+</header>
+
+<main>
+
+<div class="card">
+    <h2>Network Connection</h2>
+    <p>Status: <span id="status" class="status">Not tested</span></p>
+    <button id="testButton" onclick="testNetwork()">
+        Check ME Network
+    </button>
+</div>
+
+<div class="card">
+    <h2>Network Information</h2>
+
+    <p class="info">
+        Network ID:
+        <span id="network" class="value">Waiting...</span>
+    </p>
+
+    <p class="info">
+        Node Version:
+        <span id="version" class="value">Waiting...</span>
+    </p>
+
+    <p class="info">
+        Last Check:
+        <span id="lastCheck" class="value">Not available</span>
+    </p>
+</div>
+
+<div class="card">
+    <h2>About this Dashboard</h2>
+    <p>
+        This dashboard provides a read-only connection test
+        to the ME Network Testnet REST API.
+    </p>
+    <p>
+        It does not perform transactions or access wallet
+        private keys.
+    </p>
+</div>
+
+</main>
+
+<footer>
+    BFX Team | Independent Community Project - Not Official
+</footer>
+
+<script>
+async function testNetwork() {
+
+    const status = document.getElementById("status");
+    const network = document.getElementById("network");
+    const version = document.getElementById("version");
+    const lastCheck = document.getElementById("lastCheck");
+    const button = document.getElementById("testButton");
+
+    button.disabled = true;
+    status.textContent = "Connecting...";
+    status.style.color = "#b36b00";
+
+    network.textContent = "Loading...";
+    version.textContent = "Loading...";
+
+    const url =
+    "https://beta-hub-1317.explorer-testnet.me/cosmos/base/tendermint/v1beta1/node_info";
+
+    try {
+
+        const response = await fetch(url);
+
+        if (!response.ok) {
+            throw new Error("HTTP " + response.status);
+        }
+
+        const data = await response.json();
+        const info = data.default_node_info;
+
+        if (!info || !info.network || !info.version) {
+            throw new Error("Incomplete network information");
+        }
+
+        status.textContent = "Connected successfully";
+        status.style.color = "#087d52";
+
+        network.textContent = info.network;
+        version.textContent = info.version;
+
+        lastCheck.textContent = new Date().toLocaleString();
+
+    } catch (error) {
+
+        status.textContent = "Connection failed";
+        status.style.color = "#c0392b";
+
+        network.textContent = "Unavailable";
+        version.textContent = "Unavailable";
+
+        lastCheck.textContent = error.message;
+
+    } finally {
+        button.disabled = false;
+    }
+}
+</script>
+
+</body>
+</html>
