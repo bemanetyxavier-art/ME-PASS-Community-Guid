@@ -1,5 +1,7 @@
 # ME-PASS-Community-Guid
-Community Guide and User Assistance for Meta Earth Network ## 1. Project Overview
+Community Guide and User Assistance for Meta Earth Network 
+
+## 1. Project Overview
 
 ME PASS – Community Guide BFX is an independent educational project designed to help users better understand the Meta Earth ecosystem.
 
