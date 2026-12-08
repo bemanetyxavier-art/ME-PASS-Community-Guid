@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BFX - ME Network Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f6f4;
+            text-align: center;
+            padding: 25px;
+        }
+        main {
+            background: white;
+            max-width: 600px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 12px;
+        }
+        h1 { color: #087d52; }
+        button {
+            background: #087d52;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+        #resultat {
+            margin-top: 20px;
+            overflow-wrap: anywhere;
+        }
+    </style>
+</head>
+<body>
+<main>
+    <h1>BFX - ME Network Test</h1>
+    <p>Test connection to ME Network Testnet</p>
+
+    <button onclick="testerReseau()">Test Network Connection</button>
+
+    <div id="resultat">
+        Waiting for test...
+    </div>
+</main>
+
+<script>
+async function testerReseau() {
+    const resultat = document.getElementById("resultat");
+
+    resultat.textContent = "Connecting to ME Network...";
+
+    const url =
+    "https://beta-hub-1317.explorer-testnet.me/cosmos/base/tendermint/v1beta1/node_info";
+
+    try {
+        const reponse = await fetch(url);
+
+        if (!reponse.ok) {
+            throw new Error("HTTP error: " + reponse.status);
+        }
+
+        const donnees = await reponse.json();
+
+        const info = donnees.default_node_info;
+
+        resultat.innerHTML =
+            "<h3>Connection successful!</h3>" +
+            "<p><strong>Network:</strong> " +
+            info.network + "</p>" +
+            "<p><strong>Version:</strong> " +
+            info.version + "</p>";
+
+    } catch (erreur) {
+        resultat.innerHTML =
+            "<h3>Connection test failed</h3>" +
+            "<p>" + erreur.message + "</p>" +
+            "<p>Check network access or browser permissions.</p>";
+    }
+}
+</script>
+</body>
+</html>
