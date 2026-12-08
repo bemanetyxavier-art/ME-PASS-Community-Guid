@@ -21,4 +21,31 @@ ME PASS – Community Guide BFX offers a simple and accessible learning platform
 - Digital security recommendations.
 - An interactive knowledge quiz.
 - Frequently asked questions.
-- Community assistance.
+- Community assistance.## 4. Key Features
+
+### Educational Guide
+Provides structured explanations to help beginners understand the ME PASS ecosystem.
+
+### Digital Security
+Promotes responsible practices, account protection, and awareness of online risks.
+
+### Interactive Security Quiz
+Allows users to test their knowledge through a five-question interactive quiz.
+
+### Frequently Asked Questions
+Provides answers to common questions and directs users toward official resources.
+
+### Community Assistance
+Offers a contact option to help users understand the educational guide.
+
+## 5. Current Project Status
+
+The project currently includes:
+
+- A responsive educational website.
+- A structured community guide.
+- An interactive security quiz.
+- A FAQ section.
+- A community contact section.
+
+The next development phase focuses on technical integration with ME Network.
