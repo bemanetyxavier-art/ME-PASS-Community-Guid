@@ -128,6 +128,29 @@ This implementation demonstrates successful read-only communication with the ME 
 
 It does not yet perform an on-chain transaction or smart contract interaction. Further integration is part of the project's development roadmap.
 
+## 13. BFX ME Network Dashboard
+
+The BFX team has developed a web-based dashboard to monitor basic ME Network Testnet connectivity.
+
+### Dashboard Access
+
+Live dashboard:
+https://bemanetyxavier-art.github.io/ME-PASS-Community-Guid/network-dashboard.html
+
+### Current Features
+
+- Test connectivity with the ME Network Testnet REST API.
+- Display the network identifier.
+- Display the node software version.
+- Show the date and time of the latest successful check.
+- Provide basic connection error handling.
+
+### Technical Scope
+
+The dashboard currently performs read-only API requests. It does not execute blockchain transactions, connect a wallet, or interact with smart contracts.
+
+This dashboard is an additional technical component of the ME PASS community project.
+
 ## Team
 
 **Team Name:** BFX
