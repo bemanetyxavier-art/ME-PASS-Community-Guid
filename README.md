@@ -49,3 +49,25 @@ The project currently includes:
 - A community contact section.
 
 The next development phase focuses on technical integration with ME Network.
+
+## 6. Technology Stack
+
+The project is developed using:
+
+- HTML5 for the website structure.
+- CSS3 for the visual design and layout.
+- JavaScript for interactive features, including the security quiz.
+- GitHub for source code management.
+- GitHub Pages for website hosting.
+
+## 7. ME Network Integration
+
+ME Network integration is a key objective of the next development phase.
+
+The team aims to explore the official Meta Earth developer tools and SDK to implement a functional feature connected to ME Network.
+
+This integration is not yet completed. It will be tested and documented before being presented as an implemented feature.
+
+## 8. Project Vision
+
+Our vision is to make digital learning more accessible, strengthen user awareness, and encourage safer participation in the Meta Earth ecosystem.
