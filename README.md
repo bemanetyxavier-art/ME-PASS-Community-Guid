@@ -1,4 +1,4 @@
-# ME-PASS-Community-Guid
+de# ME-PASS-Community-Guid
 Community Guide and User Assistance for Meta Earth Network 
 
 ## 1. Project Overview
@@ -75,3 +75,35 @@ This integration is not yet completed. It will be tested and documented before b
 ## 8. Project Vision
 
 Our vision is to make digital learning more accessible, strengthen user awareness, and encourage safer participation in the Meta Earth ecosystem.
+
+## 9. Access and Usage
+
+The project is available online through GitHub Pages:
+
+https://bemanetyxavier-art.github.io/ME-PASS-Community-Guid/
+
+Users can access the educational guide, explore the security recommendations, complete the interactive quiz, and consult the FAQ.
+
+## 10. Development Roadmap
+
+Our next priorities are:
+
+- Explore and implement a functional ME Network integration.
+- Test the integration on the appropriate network environment.
+- Document technical implementation and verifiable results.
+- Improve the user experience.
+- Expand educational resources for the community.
+
+## 11. Disclaimer
+
+ME PASS – Community Guide BFX is an independent, community-driven educational project.
+
+It is not an official Meta Earth or ME PASS service and is not affiliated with or endorsed by Meta Earth.
+
+For account-related matters, users should consult official Meta Earth resources.
+
+## Team
+
+**Team Name:** BFX
+
+**Project:** ME PASS – Community Guide and User Assistance
