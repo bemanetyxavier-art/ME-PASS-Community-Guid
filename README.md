@@ -1,4 +1,4 @@
-de# ME-PASS-Community-Guid
+# ME-PASS-Community-Guid
 Community Guide and User Assistance for Meta Earth Network 
 
 ## 1. Project Overview
