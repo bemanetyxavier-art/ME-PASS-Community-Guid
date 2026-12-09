@@ -151,6 +151,46 @@ The dashboard currently performs read-only API requests. It does not execute blo
 
 This dashboard is an additional technical component of the ME PASS community project.
 
+
+## 14. ME HUB Testnet Transaction Checker
+
+The BFX team has developed a transaction verification tool for the ME HUB Testnet.
+
+### Live Tool
+
+Access the transaction checker:
+
+https://bemanetyxavier-art.github.io/ME-PASS-Community-Guid/transaction-checker.html
+
+### Tested Features
+
+- Retrieve public transaction information from the ME HUB Testnet REST API.
+- Validate transaction hash format.
+- Display transaction status (Success or Failed).
+- Display transaction hash and block height.
+- Display transaction timestamp.
+- Display gas wanted and gas used.
+- Display transaction memo when available.
+
+### Test Results
+
+A real existing Testnet transaction was successfully retrieved and verified.
+
+- **Network:** ME HUB Testnet
+- **Network ID:** `mechain_400-1`
+- **Transaction status:** Success
+- **Block height:** 5759692
+- **API response:** Successful
+
+### Security and Technical Scope
+
+The tool only reads publicly available blockchain information.
+
+It does not connect to wallets, request private keys, transfer tokens, or execute smart contracts.
+
+This feature demonstrates the BFX team's practical integration with the ME HUB Testnet REST API.
+
+
 ## Team
 
 **Team Name:** BFX
