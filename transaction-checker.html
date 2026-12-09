@@ -150,6 +150,9 @@ function addItem(container, label, value) {
       : String(value);
 
   item.append(title, content);
+if (label === "Status") {
+  content.className = value === "Success" ? "success" : "error";
+}
   container.appendChild(item);
 }
 
