@@ -214,7 +214,18 @@ addItem(card, "Network ID", "mechain_400-1");
     addItem(card, "Memo", data.tx.body && data.tx.body.memo);
 
     result.appendChild(card);
+const explorerLink = document.createElement("a");
+explorerLink.href = "https://www.explorer-testnet.me/";
+explorerLink.target = "_blank";
+explorerLink.rel = "noopener noreferrer";
+explorerLink.textContent = "View on ME HUB Testnet Explorer";
+explorerLink.style.display = "block";
+explorerLink.style.marginTop = "15px";
+explorerLink.style.textAlign = "center";
+explorerLink.style.color = "#087d52";
+explorerLink.style.fontWeight = "bold";
 
+result.appendChild(explorerLink);
   } catch (error) {
     message.className = "error";
     message.textContent = error.message ||
