@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Vérificateur de transactions ME HUB - Projet BFX ME PASS">
+  <title>ME PASS - Transaction Checker</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+      background: #f3f7f5;
+      color: #24352e;
+    }
+    header {
+      background: #087d52;
+      color: white;
+      padding: 25px 18px;
+      border-radius: 14px;
+      text-align: center;
+    }
+    header h1 { margin: 0 0 8px; }
+    main {
+      max-width: 650px;
+      margin: 25px auto;
+      background: white;
+      padding: 22px;
+      border-radius: 14px;
+      box-shadow: 0 3px 15px rgba(0,0,0,.07);
+    }
+    label { display: block; font-weight: bold; margin-bottom: 10px; }
+    input {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #b8c9c0;
+      border-radius: 8px;
+      font-size: 15px;
+      margin-bottom: 14px;
+    }
+    button {
+      width: 100%;
+      padding: 14px;
+      background: #087d52;
+      color: white;
+      border: 0;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:disabled { opacity: .6; }
+    #message { margin-top: 18px; line-height: 1.5; }
+    .result {
+      margin-top: 18px;
+      padding: 16px;
+      background: #f0f7f3;
+      border-radius: 10px;
+      overflow-wrap: anywhere;
+    }
+    .item {
+      padding: 10px 0;
+      border-bottom: 1px solid #dce8e1;
+    }
+    .item:last-child { border-bottom: 0; }
+    .item strong { display: block; margin-bottom: 5px; }
+    .success { color: #087d52; font-weight: bold; }
+    .error { color: #b42318; font-weight: bold; }
+    .note {
+      margin-top: 20px;
+      font-size: 13px;
+      color: #63736b;
+      line-height: 1.5;
+    }
+    footer {
+      text-align: center;
+      color: #63736b;
+      font-size: 13px;
+      padding: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>ME PASS</h1>
+  <p>BFX Transaction Checker</p>
+  <small>ME HUB Blockchain Explorer Tool</small>
+</header>
+
+<main>
+  <h2>Verify a transaction</h2>
+  <p>Enter a ME HUB transaction hash to check its status.</p>
+
+  <form id="checkForm">
+    <label for="txHash">Transaction Hash</label>
+    <input
+      id="txHash"
+      type="text"
+      placeholder="Paste your transaction hash"
+      autocomplete="off"
+      required
+    >
+    <button id="checkButton" type="submit">
+      Check Transaction
+    </button>
+  </form>
+
+  <div id="message" aria-live="polite"></div>
+  <div id="result"></div>
+
+  <p class="note">
+    This tool only reads public blockchain information.
+    It does not connect to wallets, transfer tokens or request
+    private keys.
+  </p>
+</main>
+
+<footer>
+  ME PASS - BFX Community Project<br>
+  Independent community guide, not an official Meta Earth service.
+</footer>
+
+<script>
+const API = "https://beta-hub-1317.explorer-testnet.me";
+const form = document.getElementById("checkForm");
+const input = document.getElementById("txHash");
+const button = document.getElementById("checkButton");
+const message = document.getElementById("message");
+const result = document.getElementById("result");
+
+function addItem(container, label, value) {
+  const item = document.createElement("div");
+  item.className = "item";
+
+  const title = document.createElement("strong");
+  title.textContent = label;
+
+  const content = document.createElement("span");
+  content.textContent =
+    value === undefined || value === null || value === ""
+      ? "Not available"
+      : String(value);
+
+  item.append(title, content);
+  container.appendChild(item);
+}
+
+form.addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  const hash = input.value.trim();
+
+  if (!/^[a-fA-F0-9]{64}$/.test(hash)) {
+    message.className = "error";
+    message.textContent =
+      "Please enter a valid 64-character transaction hash.";
+    result.replaceChildren();
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Checking...";
+  message.className = "";
+  message.textContent = "Connecting to ME HUB...";
+  result.replaceChildren();
+
+  try {
+    const response = await fetch(
+      API + "/cosmos/tx/v1beta1/txs/" + encodeURIComponent(hash)
+    );
+
+    if (response.status === 404) {
+      throw new Error("Transaction not found on this network.");
+    }
+
+    if (!response.ok) {
+      throw new Error("Network error: HTTP " + response.status);
+    }
+
+    const data = await response.json();
+    const tx = data.tx_response;
+
+    if (!tx) {
+      throw new Error("Transaction information is unavailable.");
+    }
+
+    message.className = "success";
+    message.textContent = "Transaction information retrieved.";
+
+    const card = document.createElement("div");
+    card.className = "result";
+
+    const status = Number(tx.code) === 0 ? "Success" : "Failed";
+
+    addItem(card, "Network", "ME HUB Testnet");
+    addItem(card, "Transaction Hash", tx.txhash || hash);
+    addItem(card, "Status", status);
+    addItem(card, "Block Height", tx.height);
+    addItem(card, "Timestamp", tx.timestamp);
+    addItem(card, "Gas Wanted", tx.gas_wanted);
+    addItem(card, "Gas Used", tx.gas_used);
+    addItem(card, "Memo", data.tx.body && data.tx.body.memo);
+
+    result.appendChild(card);
+
+  } catch (error) {
+    message.className = "error";
+    message.textContent = error.message ||
+      "Unable to retrieve transaction information.";
+    result.replaceChildren();
+  } finally {
+    button.disabled = false;
+    button.textContent = "Check Transaction";
+  }
+});
+</script>
+
+</body>
+</html>
