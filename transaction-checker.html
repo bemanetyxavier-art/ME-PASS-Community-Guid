@@ -196,6 +196,7 @@ form.addEventListener("submit", async function(event) {
     const status = Number(tx.code) === 0 ? "Success" : "Failed";
 
     addItem(card, "Network", "ME HUB Testnet");
+addItem(card, "Network ID", "mechain_400-1");
     addItem(card, "Transaction Hash", tx.txhash || hash);
     addItem(card, "Status", status);
     addItem(card, "Block Height", tx.height);
